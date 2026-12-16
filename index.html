@@ -56,7 +56,17 @@ display: flex;
 align-items: center;
 justify-content: center;
 overflow: hidden;
-background: #4e0d19;
+background: radial-gradient(ellipse at center, #8b4b28, #4e0d19 72%);
+}
+
+.door-scene {
+position: absolute;
+top: 50%;
+left: 50%;
+width: min(92vw, 74.9vh);
+aspect-ratio: 4163 / 5000;
+transform: translate(-50%, -50%);
+filter: drop-shadow(0 12px 32px #1c0908aa);
 }
 
 .door {
@@ -64,42 +74,20 @@ position: absolute;
 top: 0;
 height: 100%;
 width: 50%;
-background:
-repeating-linear-gradient(
-90deg,
-#64101d,
-#a52b38 12%,
-#64101d 24%
-);
-border: 9px ridge #d7b05c;
+background-image: url("assets/temple-door.webp");
+background-repeat: no-repeat;
+background-size: 200% 100%;
 transition: transform 2.4s cubic-bezier(.7,0,.2,1);
 }
 
 .door.left {
 left: 0;
+background-position: left center;
 }
 
 .door.right {
 right: 0;
-}
-
-.door::before {
-content: "✺";
-position: absolute;
-top: 40%;
-width: 100%;
-text-align: center;
-font-size: clamp(45px, 10vw, 100px);
-color: var(--light-gold);
-text-shadow: 0 0 25px #f6d37c;
-}
-
-.door::after {
-content: "";
-position: absolute;
-inset: 12% 12%;
-border: 4px double #e8c778;
-border-radius: 45%;
+background-position: right center;
 }
 
 #intro.open .left {
@@ -113,9 +101,19 @@ transform: translateX(100%);
 .intro-content {
 position: relative;
 z-index: 10;
-padding: 20px;
+width: min(92%, 520px);
+padding: 14px 18px;
 color: var(--light-gold);
+background: linear-gradient(180deg, #4e0d19bb, #4e0d19ed);
+border: 1px solid var(--gold);
+border-radius: 18px;
 animation: introGlow 2s infinite alternate;
+}
+
+#intro.open .intro-content {
+opacity: 0;
+pointer-events: none;
+transition: opacity .35s ease;
 }
 
 @keyframes introGlow {
@@ -521,8 +519,10 @@ TEMPLE DOOR OPENING
 
 <div id="intro" role="dialog" aria-modal="true" aria-label="Open wedding invitation">
 
+<div class="door-scene" aria-hidden="true">
 <div class="door left"></div>
 <div class="door right"></div>
+</div>
 
 <div class="intro-content">
 
