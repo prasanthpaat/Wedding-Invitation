@@ -560,7 +560,7 @@ MAIN INVITATION
 <div class="hero-content">
 
 <div class="mantra">
-॥ ஸ்ரீ விநாயகாய நமः ॥
+॥ ஸ்ரீ விநாயகாய நம ॥
 </div>
 
 <div class="ornament">❋ ❖ ❋</div>
