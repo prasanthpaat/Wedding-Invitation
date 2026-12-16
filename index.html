@@ -56,57 +56,97 @@ display: flex;
 align-items: center;
 justify-content: center;
 overflow: hidden;
-background: radial-gradient(ellipse at center, #8b4b28, #4e0d19 72%);
+background: #4e0d19;
+perspective: 1600px;
+}
+
+.door-backdrop {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: center;
+}
+
+#intro::before {
+content: "";
+position: absolute;
+inset: 0;
+z-index: 1;
+pointer-events: none;
+background: radial-gradient(ellipse at center, #ffe2a83d, transparent 58%);
+transition: opacity .8s ease;
+}
+
+#intro.open::before {
+opacity: 0;
 }
 
 .door-scene {
 position: absolute;
-top: 50%;
-left: 50%;
-width: min(92vw, 74.9vh);
-aspect-ratio: 4163 / 5000;
-transform: translate(-50%, -50%);
-filter: drop-shadow(0 12px 32px #1c0908aa);
+inset: 0;
+z-index: 2;
 }
 
 .door {
 position: absolute;
 top: 0;
-height: 100%;
 width: 50%;
-background-image: url("assets/temple-door.webp");
-background-repeat: no-repeat;
-background-size: 200% 100%;
-transition: transform 2.4s cubic-bezier(.7,0,.2,1);
+height: 100%;
+overflow: hidden;
+backface-visibility: hidden;
+transition: transform 2.4s cubic-bezier(.76,0,.24,1);
+will-change: transform;
+}
+
+.door img {
+position: absolute;
+top: 0;
+width: 200%;
+max-width: none;
+height: 100%;
+object-fit: cover;
+object-position: center;
+}
+
+.door.left img {
+left: 0;
 }
 
 .door.left {
 left: 0;
-background-position: left center;
+transform-origin: left center;
 }
 
 .door.right {
 right: 0;
-background-position: right center;
+transform-origin: right center;
+}
+
+.door.right img {
+right: 0;
 }
 
 #intro.open .left {
-transform: translateX(-100%);
+transform: translateX(-104%) rotateY(-72deg);
 }
 
 #intro.open .right {
-transform: translateX(100%);
+transform: translateX(104%) rotateY(72deg);
 }
 
 .intro-content {
 position: relative;
-z-index: 10;
+z-index: 3;
 width: min(92%, 520px);
 padding: 14px 18px;
 color: var(--light-gold);
-background: linear-gradient(180deg, #4e0d19bb, #4e0d19ed);
-border: 1px solid var(--gold);
+background: linear-gradient(180deg, #4e0d19df, #4e0d19f5);
+border: 1px solid #e8c778;
 border-radius: 18px;
+box-shadow: 0 12px 38px #1b0509a8, 0 0 28px #ffe2a833;
+backdrop-filter: blur(8px);
 animation: introGlow 2s infinite alternate;
 }
 
@@ -147,6 +187,16 @@ animation: pulse 2s infinite;
 
 @keyframes pulse {
 50% { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+.door,
+.intro-content,
+#intro::before {
+transition-duration: .01ms;
+animation-duration: .01ms;
+animation-iteration-count: 1;
+}
 }
 
 .intro-content p {
@@ -519,9 +569,10 @@ TEMPLE DOOR OPENING
 
 <div id="intro" role="dialog" aria-modal="true" aria-label="Open wedding invitation">
 
+<img class="door-backdrop" src="assets/wedding-backdrop.webp" alt="" aria-hidden="true">
 <div class="door-scene" aria-hidden="true">
-<div class="door left"></div>
-<div class="door right"></div>
+<div class="door left"><img src="assets/peacock-doors.webp" alt=""></div>
+<div class="door right"><img src="assets/peacock-doors.webp" alt=""></div>
 </div>
 
 <div class="intro-content">
@@ -907,6 +958,7 @@ function openInvitation() {
 const intro = document.getElementById("intro");
 const main = document.getElementById("main");
 const openButton = intro.querySelector(".open-btn");
+const openingDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 2400;
 
 if (intro.classList.contains("open")) return;
 
@@ -926,7 +978,7 @@ window.scrollTo(0,0);
 
 startFlowers();
 
-}, 2400);
+}, openingDuration);
 
 }
 
