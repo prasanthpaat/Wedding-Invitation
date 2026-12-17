@@ -183,9 +183,18 @@ to { text-shadow: 0 0 25px #f6d37c; }
 }
 
 .intro-content h1 {
-font-family: 'Great Vibes', cursive;
-font-size: clamp(45px, 10vw, 85px);
+font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
+font-size: clamp(25px, 7vw, 48px);
+font-weight: 700;
+line-height: 1.4;
+letter-spacing: .02em;
 margin: 15px 0;
+}
+
+.opening-ornament {
+color: var(--gold);
+font-size: 32px;
+letter-spacing: 8px;
 }
 
 .intro-content h2 {
@@ -237,23 +246,6 @@ animation: fadeIn 2s ease;
 @keyframes fadeIn {
 from { opacity: 0; }
 to { opacity: 1; }
-}
-
-/* FLOATING FLOWERS */
-
-.petal {
-position: fixed;
-top: -30px;
-z-index: 100;
-pointer-events: none;
-animation: fall linear forwards;
-}
-
-@keyframes fall {
-to {
-transform: translateY(110vh) rotate(600deg);
-opacity: 0;
-}
 }
 
 /* =========================
@@ -394,6 +386,39 @@ font-size: 28px;
 color: #d7b66f;
 }
 
+.event-section {
+position: relative;
+background-color: #df9d26;
+background-image:
+linear-gradient(#ffedc5bd, #ffedc5bd),
+url("assets/ceremony-background.webp");
+background-position: center;
+background-size: cover;
+}
+
+.event-card {
+background: #fffaf0ed;
+backdrop-filter: blur(3px);
+}
+
+.event-card::before,
+.event-card::after {
+display: none;
+}
+
+.event-art {
+display: block;
+width: min(230px, 62vw);
+height: min(230px, 62vw);
+object-fit: contain;
+margin: 0 auto 15px;
+}
+
+.event-title {
+font-family: 'Noto Serif Tamil', serif;
+font-weight: 600;
+}
+
 .card h3 {
 color: var(--red);
 font-size: 23px;
@@ -499,8 +524,15 @@ transform: translateY(-7px);
 box-shadow: 0 10px 25px #8c64252c;
 }
 
-.place .emoji {
-font-size: 42px;
+.place-icon {
+display: block;
+width: 116px;
+height: 116px;
+object-fit: cover;
+margin: 0 auto 15px;
+border: 3px solid var(--gold);
+border-radius: 50%;
+box-shadow: 0 5px 16px #8c642533;
 }
 
 .place h3 {
@@ -604,7 +636,7 @@ TEMPLE DOOR OPENING
 
 <div class="intro-content">
 
-<div style="font-size:40px">🪔 🌺 🪔</div>
+<div class="opening-ornament" aria-hidden="true">❖ ✦ ❖</div>
 
 <h2>A SACRED BEGINNING</h2>
 
@@ -663,7 +695,7 @@ the beginning of our married life.
 KANYAKUMARI · TAMIL NADU
 </p>
 
-<div class="ornament">🌺 ❋ 🌺</div>
+<div class="ornament">❖ ❋ ❖</div>
 
 </div>
 
@@ -709,19 +741,19 @@ Counting down to our special day!
 
 <!-- MARRIAGE CEREMONY -->
 
-<section class="section" style="background:#f6e7c9">
+<section class="section event-section">
 
-<h2>💍 Wedding Ceremony</h2>
+<h2>Wedding Ceremony</h2>
 
 <p class="subtitle">
 Join us for our sacred union
 </p>
 
-<div class="card">
+<div class="card event-card">
 
-<div class="ornament">🪷 🪔 🪷</div>
+<img class="event-art" src="assets/wedding-ceremony-art.webp" alt="Traditional wedding fire ceremony" loading="lazy">
 
-<h3>திருமண விழா</h3>
+<h3 class="event-title">திருமண விழா</h3>
 
 <p class="event-date">
 Friday, 12 February 2027
@@ -754,19 +786,19 @@ target="_blank">
 
 <!-- RECEPTION -->
 
-<section class="section">
+<section class="section event-section">
 
-<h2>🌸 Reception Celebration</h2>
+<h2>Reception Celebration</h2>
 
 <p class="subtitle">
 Celebrate our beautiful beginning with us
 </p>
 
-<div class="card">
+<div class="card event-card">
 
-<div class="ornament">🌺 🪔 🌺</div>
+<img class="event-art" src="assets/reception-ceremony-art.webp" alt="Golden wedding rings among flowers" loading="lazy">
 
-<h3>வரவேற்பு விழா</h3>
+<h3 class="event-title">வரவேற்பு விழா</h3>
 
 <p class="event-date">
 Friday, 12 February 2027
@@ -837,74 +869,92 @@ Make your wedding visit a memorable holiday!
 <div class="places">
 
 <div class="place">
-<div class="emoji">🛕</div>
+<img class="place-icon" src="assets/bhagavathy-temple.webp" alt="Bhagavathy Amman Temple" loading="lazy">
 <h3>Bhagavathy Amman Temple</h3>
 <p>Visit the famous temple of Goddess Bhagavathy.</p>
-<a href="https://www.google.com/maps/search/?api=1&query=Bhagavathy+Amman+Temple+Kanyakumari" target="_blank">
-📍 View Location
+<a href="https://www.google.com/maps/search/?api=1&query=Bhagavathy+Amman+Temple+Kanyakumari" target="_blank" rel="noopener noreferrer">
+View Location
 </a>
 </div>
 
 <div class="place">
-<div class="emoji">🌊</div>
+<img class="place-icon" src="assets/vivekananda-rock.webp" alt="Vivekananda Rock Memorial" loading="lazy">
 <h3>Vivekananda Rock Memorial</h3>
 <p>Experience the iconic memorial surrounded by the ocean.</p>
-<a href="https://www.google.com/maps/search/?api=1&query=Vivekananda+Rock+Memorial+Kanyakumari" target="_blank">
-📍 View Location
+<a href="https://www.google.com/maps/search/?api=1&query=Vivekananda+Rock+Memorial+Kanyakumari" target="_blank" rel="noopener noreferrer">
+View Location
 </a>
 </div>
 
 <div class="place">
-<div class="emoji">🗿</div>
+<img class="place-icon" src="assets/thiruvalluvar-statue.webp" alt="Thiruvalluvar Statue" loading="lazy">
 <h3>Thiruvalluvar Statue</h3>
 <p>Discover the famous statue of the Tamil poet.</p>
-<a href="https://www.google.com/maps/search/?api=1&query=Thiruvalluvar+Statue+Kanyakumari" target="_blank">
-📍 View Location
+<a href="https://www.google.com/maps/search/?api=1&query=Thiruvalluvar+Statue+Kanyakumari" target="_blank" rel="noopener noreferrer">
+View Location
 </a>
 </div>
 
 <div class="place">
-<div class="emoji">🏰</div>
+<img class="place-icon" src="assets/padmanabhapuram-palace.webp" alt="Padmanabhapuram Palace" loading="lazy">
 <h3>Padmanabhapuram Palace</h3>
 <p>Explore the historic palace of the Travancore kingdom.</p>
-<a href="https://www.google.com/maps/search/?api=1&query=Padmanabhapuram+Palace" target="_blank">
-📍 View Location
+<a href="https://www.google.com/maps/search/?api=1&query=Padmanabhapuram+Palace" target="_blank" rel="noopener noreferrer">
+View Location
 </a>
 </div>
 
 <div class="place">
-<div class="emoji">🌴</div>
+<img class="place-icon" src="assets/vattakottai-fort.webp" alt="Vattakottai Fort" loading="lazy">
 <h3>Vattakottai Fort</h3>
 <p>Enjoy coastal views and a beautiful historic fort.</p>
-<a href="https://www.google.com/maps/search/?api=1&query=Vattakottai+Fort+Kanyakumari" target="_blank">
-📍 View Location
+<a href="https://www.google.com/maps/search/?api=1&query=Vattakottai+Fort+Kanyakumari" target="_blank" rel="noopener noreferrer">
+View Location
 </a>
 </div>
 
 <div class="place">
-<div class="emoji">💦</div>
+<img class="place-icon" src="assets/thirparappu-falls.webp" alt="Thirparappu Waterfalls" loading="lazy">
 <h3>Thirparappu Waterfalls</h3>
 <p>Enjoy a refreshing visit to the scenic waterfalls.</p>
-<a href="https://www.google.com/maps/search/?api=1&query=Thirparappu+Waterfalls" target="_blank">
-📍 View Location
+<a href="https://www.google.com/maps/search/?api=1&query=Thirparappu+Waterfalls" target="_blank" rel="noopener noreferrer">
+View Location
 </a>
 </div>
 
 <div class="place">
-<div class="emoji">🌉</div>
+<img class="place-icon" src="assets/mathoor-aqueduct.webp" alt="Mathoor Aqueduct" loading="lazy">
 <h3>Mathoor Aqueduct</h3>
 <p>Explore the famous elevated aqueduct and green surroundings.</p>
-<a href="https://www.google.com/maps/search/?api=1&query=Mathoor+Aqueduct" target="_blank">
-📍 View Location
+<a href="https://www.google.com/maps/search/?api=1&query=Mathoor+Aqueduct" target="_blank" rel="noopener noreferrer">
+View Location
 </a>
 </div>
 
 <div class="place">
-<div class="emoji">🌅</div>
+<img class="place-icon" src="assets/sunrise-point.webp" alt="Sunrise Point, Kanyakumari" loading="lazy">
 <h3>Sunrise Point</h3>
 <p>Witness a beautiful sunrise at India's southern tip.</p>
-<a href="https://www.google.com/maps/search/?api=1&query=Sunrise+Point+Kanyakumari" target="_blank">
-📍 View Location
+<a href="https://www.google.com/maps/search/?api=1&query=Sunrise+Point+Kanyakumari" target="_blank" rel="noopener noreferrer">
+View Location
+</a>
+</div>
+
+<div class="place">
+<img class="place-icon" src="assets/chitharal-jain-temple.webp" alt="Chitharal Jain Temple, Malaikovil" loading="lazy">
+<h3>Chitharal Jain Temple (Malaikovil)</h3>
+<p>Explore the historic hilltop Jain temple and its rock-cut carvings.</p>
+<a href="https://share.google/Z4OLpQP3cLSHs2FZQ" target="_blank" rel="noopener noreferrer">
+View Location
+</a>
+</div>
+
+<div class="place">
+<img class="place-icon" src="assets/tirupathi-temple.webp" alt="Kanniyakumari Shri Tirupathi Temple" loading="lazy">
+<h3>Kanniyakumari Shri Tirupathi Temple</h3>
+<p>Visit this beautiful temple overlooking the Kanyakumari coast.</p>
+<a href="https://share.google/62dYeTREe1TsgCdCB" target="_blank" rel="noopener noreferrer">
+View Location
 </a>
 </div>
 
@@ -918,7 +968,7 @@ Make your wedding visit a memorable holiday!
 
 <div class="family-card">
 
-<div class="ornament">🌺 🪔 🌺</div>
+<div class="ornament">❖ ✦ ❖</div>
 
 <h2>With Love & Blessings</h2>
 
@@ -956,7 +1006,7 @@ With love, happiness and blessings ❤️
 Kanyakumari, Tamil Nadu
 </p>
 
-<div class="ornament">🌺 🪔 🌺</div>
+<div class="ornament">❖ ✦ ❖</div>
 
 Thank you for being part of our celebration.
 
@@ -1002,8 +1052,6 @@ main.style.display = "block";
 main.setAttribute("aria-hidden", "false");
 
 window.scrollTo(0,0);
-
-startFlowers();
 
 }, openingDuration);
 
@@ -1056,37 +1104,6 @@ document.getElementById("seconds").innerText = seconds;
 updateCountdown();
 
 setInterval(updateCountdown,1000);
-
-/* FALLING FLOWER PETALS */
-
-function startFlowers() {
-
-setInterval(function() {
-
-const flower = document.createElement("div");
-
-flower.className = "petal";
-
-flower.innerHTML = Math.random() > 0.5 ? "🌸" : "🌺";
-
-flower.style.left = Math.random() * 100 + "vw";
-
-flower.style.fontSize =
-(12 + Math.random() * 15) + "px";
-
-const duration = 5 + Math.random() * 5;
-
-flower.style.animationDuration = duration + "s";
-
-document.body.appendChild(flower);
-
-setTimeout(function() {
-flower.remove();
-}, duration * 1000);
-
-}, 650);
-
-}
 
 </script>
 
