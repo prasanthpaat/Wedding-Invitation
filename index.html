@@ -8,7 +8,7 @@
 
 <meta name="description" content="With the blessings of our families, Prasanth and Aruna invite you to celebrate their wedding on 12 February 2027 in Kanyakumari.">
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600&family=Marcellus&family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600&family=Cinzel+Decorative:wght@400;700&family=Marcellus&family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -81,6 +81,27 @@ transition: opacity .8s ease;
 
 #intro.open::before {
 opacity: 0;
+}
+
+#intro::after {
+content: "";
+position: absolute;
+inset: 0;
+z-index: 4;
+pointer-events: none;
+opacity: 0;
+background: radial-gradient(ellipse at center, #fff8d9 0%, #ffd783b8 24%, #fff1c500 68%);
+}
+
+#intro.open::after {
+animation: doorFlash .8s ease-out both;
+}
+
+@keyframes doorFlash {
+0% { opacity: 0; }
+18% { opacity: .9; }
+42% { opacity: .2; }
+100% { opacity: 0; }
 }
 
 .door-scene {
@@ -192,7 +213,8 @@ animation: pulse 2s infinite;
 @media (prefers-reduced-motion: reduce) {
 .door,
 .intro-content,
-#intro::before {
+#intro::before,
+#intro::after {
 transition-duration: .01ms;
 animation-duration: .01ms;
 animation-iteration-count: 1;
@@ -248,8 +270,8 @@ justify-content: center;
 color: white;
 
 background:
-linear-gradient(#35100a88, #35100acc),
-url("https://deecottage.in/public/media/02032025092637-900x700-Bhagavathy%20Amman%20Temple.jpg")
+linear-gradient(#35100a55, #35100a66),
+url("assets/wedding-backdrop.webp")
 center / cover no-repeat;
 
 background-color: #641b1b;
@@ -266,10 +288,12 @@ pointer-events: none;
 .hero-content {
 position: relative;
 z-index: 2;
-max-width: 700px;
-padding: 25px;
-background: #53151566;
+max-width: 720px;
+padding: 25px clamp(18px, 5vw, 48px);
+background: #53151550;
 border-radius: 15px;
+text-shadow: 0 2px 12px #280708;
+backdrop-filter: blur(2px);
 }
 
 .mantra {
@@ -287,11 +311,14 @@ font-size: 18px;
 }
 
 .hero h1 {
-font-family: 'Great Vibes', cursive;
+font-family: 'Cinzel Decorative', 'Cinzel', Georgia, serif;
 color: #ffe1a0;
-font-size: clamp(65px, 13vw, 110px);
-margin: 10px 0;
-text-shadow: 2px 4px 15px #27070a;
+font-size: clamp(42px, 9vw, 78px);
+font-weight: 700;
+letter-spacing: .04em;
+line-height: 1.25;
+margin: 8px 0;
+text-shadow: 2px 4px 15px #27070a, 0 0 24px #ffd78380;
 }
 
 .amp {
