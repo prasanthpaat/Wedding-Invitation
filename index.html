@@ -8,10 +8,8 @@
 
 <meta name="description" content="With the blessings of our families, Prasanth and Aruna invite you to celebrate their wedding on 12 February 2027 in Kanyakumari.">
 <link rel="canonical" href="https://prasanthpaat.github.io/Wedding-Invitation/">
-<link rel="icon" href="assets/devotional-om.svg" type="image/svg+xml">
 <link rel="preload" href="assets/wedding-backdrop.webp" as="image">
 <link rel="preload" href="assets/peacock-doors.webp" as="image">
-<link rel="preload" href="assets/devotional-om.svg" as="image" type="image/svg+xml">
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600&family=Cinzel+Decorative:wght@400;700&family=Marcellus&family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
 
@@ -63,7 +61,12 @@ align-items: center;
 justify-content: center;
 overflow: hidden;
 background: #4e0d19;
+transition: background-color 4s ease;
 perspective: 1600px;
+}
+
+#intro.open {
+background-color: transparent;
 }
 
 .door-backdrop {
@@ -73,6 +76,12 @@ width: 100%;
 height: 100%;
 object-fit: cover;
 object-position: center;
+opacity: 1;
+transition: opacity 4s ease;
+}
+
+#intro.open .door-backdrop {
+opacity: 0;
 }
 
 #intro::before {
@@ -82,7 +91,7 @@ inset: 0;
 z-index: 1;
 pointer-events: none;
 background: radial-gradient(ellipse at center, #ffe2a83d, transparent 58%);
-transition: opacity .8s ease;
+transition: opacity 4s ease;
 }
 
 #intro.open::before {
@@ -123,8 +132,11 @@ width: 50%;
 height: 100%;
 overflow: hidden;
 backface-visibility: hidden;
-transition: transform .3s cubic-bezier(.76,0,.24,1);
+-webkit-backface-visibility: hidden;
+transition: transform 4s cubic-bezier(.65,0,.25,1);
 will-change: transform;
+transform-style: preserve-3d;
+-webkit-transform-style: preserve-3d;
 }
 
 .door img {
@@ -143,12 +155,12 @@ left: 0;
 
 .door.left {
 left: 0;
-transform-origin: left center;
+transform-origin: right center;
 }
 
 .door.right {
 right: 0;
-transform-origin: right center;
+transform-origin: left center;
 }
 
 .door.right img {
@@ -156,11 +168,11 @@ right: 0;
 }
 
 #intro.open .left {
-transform: translateX(-104%) rotateY(-72deg);
+transform: translateX(-82%) rotateY(-78deg);
 }
 
 #intro.open .right {
-transform: translateX(104%) rotateY(72deg);
+transform: translateX(82%) rotateY(78deg);
 }
 
 .intro-content {
@@ -227,8 +239,11 @@ animation: pulse 2s infinite;
 
 @media (prefers-reduced-motion: reduce) {
 .door,
+.door-backdrop,
+#intro,
 .intro-content,
 .open-btn,
+#main,
 #intro::before,
 #intro::after {
 transition-duration: .01ms;
@@ -247,7 +262,7 @@ MAIN WEBSITE
 
 #main {
 display: none;
-animation: fadeIn .25s ease;
+animation: fadeIn 4s ease both;
 }
 
 @keyframes fadeIn {
@@ -260,7 +275,7 @@ to { opacity: 1; }
 #flower-layer {
 position: fixed;
 inset: 0;
-z-index: 1;
+z-index: 4;
 overflow: hidden;
 pointer-events: none;
 }
@@ -344,14 +359,6 @@ font-family: 'Noto Serif Tamil', serif;
 color: #ffe4a1;
 font-size: 19px;
 margin-bottom: 10px;
-}
-
-.devotional-image {
-display: block;
-width: 96px;
-height: auto;
-max-width: 100%;
-margin: 0 auto 6px;
 }
 
 .hero h2 {
@@ -458,6 +465,14 @@ linear-gradient(#ffedc5bd, #ffedc5bd),
 url("assets/ceremony-background.webp");
 background-position: center;
 background-size: cover;
+}
+
+.event-section > h2 {
+margin: 0 0 8px;
+}
+
+.event-section > .subtitle {
+margin: 0 0 12px;
 }
 
 .event-card {
@@ -625,7 +640,8 @@ box-shadow: 0 5px 16px #8c642533;
 }
 
 .place-icon.statue-icon {
-border-radius: 12px;
+object-fit: contain;
+border-radius: 50%;
 }
 
 .place h3 {
@@ -650,35 +666,61 @@ margin-top: 10px;
 FAMILY / FOOTER
 ========================= */
 
-.family-card {
+footer {
+position: relative;
+padding: 40px 18px;
+background: #f6e7c9;
+color: var(--dark-red);
+line-height: 1.8;
+}
+
+.closing-card {
 max-width: 650px;
 margin: auto;
-padding: 30px 15px;
+overflow: hidden;
 border: 2px solid var(--gold);
+border-radius: 18px;
 background: #fffaf0;
-border-radius: 15px;
-line-height: 2;
+box-shadow: 0 10px 32px #8c64252c;
 }
 
-footer {
+.closing-blessing {
+padding: 26px 20px 20px;
+}
+
+.closing-blessing h2 {
+margin: 8px 0 18px;
+color: var(--red);
+font-family: 'Cinzel', serif;
+}
+
+.closing-details {
+padding: 20px;
 background: var(--dark-red);
 color: #ffe8b5;
-padding: 45px 15px;
-line-height: 2;
 }
 
-footer > * {
+.closing-details > * {
 position: relative;
 z-index: 2;
 }
 
-footer h2 {
+.closing-details h2 {
 font-family: 'Great Vibes', cursive;
-font-size: 48px;
+font-size: 46px;
+margin: 8px 0;
 }
 
-footer .ornament {
+.closing-details .ornament {
 color: var(--gold);
+}
+
+.invitation-url {
+display: inline-block;
+max-width: 100%;
+color: var(--light-gold);
+overflow-wrap: anywhere;
+font-size: 13px;
 }
 
 /* SHARE CONTROLS */
@@ -745,11 +787,6 @@ padding: 42px 12px;
 padding: 14px 12px;
 }
 
-.devotional-image {
-width: 70px;
-margin-bottom: 4px;
-}
-
 .mantra {
 font-size: 15px;
 margin-bottom: 7px;
@@ -761,6 +798,11 @@ padding: 40px 12px;
 
 .event-section {
 padding: 22px 10px 24px;
+min-height: 100vh;
+min-height: 100dvh;
+display: flex;
+flex-direction: column;
+justify-content: center;
 }
 
 .event-section > h2 {
@@ -771,17 +813,18 @@ margin: 0 0 4px;
 .event-section > .subtitle {
 font-size: 14px;
 line-height: 1.35;
-margin: 0 0 8px;
+margin: 0 0 10px;
 }
 
 .event-card {
+width: 100%;
 margin: 0 auto;
 padding: 12px;
 }
 
 .event-art {
-width: min(145px, 42vw);
-height: 105px;
+width: 90px;
+height: 90px;
 margin: 0 auto 4px;
 }
 
@@ -812,6 +855,19 @@ margin-top: 5px;
 padding: 10px 12px;
 }
 
+.closing-page {
+padding: 24px 12px;
+}
+
+.closing-blessing,
+.closing-details {
+padding: 18px 14px;
+}
+
+.closing-details h2 {
+font-size: 40px;
+}
+
 .temple-list {
 gap: 12px;
 margin-top: 16px;
@@ -832,13 +888,29 @@ font-size: 13px;
 }
 }
 
-@media (min-width:601px) and (max-width:900px) {
-.devotional-image {
-width: 84px;
+@media (max-width:600px) and (max-height:700px) {
+.event-section {
+padding-top: 14px;
+padding-bottom: 14px;
 }
 
+.event-art {
+width: 80px;
+height: 80px;
+}
+
+.event-card {
+padding: 9px;
+}
+
+.event-card p {
+margin: 3px 0;
+}
+}
+
+@media (min-width:601px) and (max-width:900px) {
 .mantra {
-font-size: 17px;
+font-size: 18px;
 }
 }
 </style>
@@ -893,8 +965,6 @@ MAIN INVITATION
 
 <div class="hero-content">
 
-<img class="devotional-image" src="assets/devotional-om.svg" alt="Om symbol" width="120" height="120">
-
 <div class="mantra">
 ॥ ஸ்ரீ விநாயகாய நம ॥
 </div>
@@ -924,11 +994,6 @@ KANYAKUMARI · TAMIL NADU
 </p>
 
 <div class="ornament">❖ ❋ ❖</div>
-
-<div class="share-controls" role="group" aria-label="Share wedding invitation">
-<button type="button" onclick="shareInvitation()">💌 Share Invitation</button>
-<button class="copy-btn" type="button" onclick="copyInvitationLink()" aria-label="Copy invitation link">🔗 Copy Link</button>
-</div>
 
 </div>
 
@@ -1076,32 +1141,6 @@ May the Almighty bless our new journey
 <div class="temple-list">
 
 <article class="card temple-entry">
-<img
-class="temple-photo"
-src="https://deecottage.in/public/media/02032025092637-900x700-Bhagavathy%20Amman%20Temple.jpg"
-alt="Mahishasura Mardhini Bhagavathy Amman Temple, Valvachagostam, Kanyakumari"
-width="900"
-height="700"
-loading="lazy"
-decoding="async"
-onerror="this.onerror=null;this.src='assets/temple-placeholder.svg'"
->
-<h3 style="color:#8b1726">
-Arulmigu Bhagavathy Amman Temple
-</h3>
-<p>Kanyakumari, Tamil Nadu</p>
-</article>
-
-<article class="card temple-entry">
-<img
-class="temple-photo"
-src="assets/temple-placeholder.svg"
-alt="Decorative placeholder illustration for Arulmigu Bhagavathi Temple, Valvachagoshtam"
-width="900"
-height="700"
-loading="lazy"
-decoding="async"
->
 <h3 style="color:#8b1726">
 Arulmigu Bhagavathi Temple, Valvachagoshtam
 </h3>
@@ -1218,54 +1257,30 @@ View Location
 
 </section>
 
-<!-- FAMILY INVITATION -->
+<!-- FINAL INVITATION PAGE -->
 
-<section class="section" style="background:#f6e7c9">
-
-<div class="family-card">
-
+<footer class="closing-page">
+<div class="closing-card">
+<div class="closing-blessing">
 <div class="ornament">❖ ✦ ❖</div>
-
-<h2>With Love & Blessings</h2>
-
-<p>
-We warmly welcome you and your family<br>
-to share our happiness and bless our new beginning.
-</p>
-
+<h2>With Love &amp; Blessings</h2>
+<p>We warmly welcome you and your family<br>to share our happiness and bless our new beginning.</p>
 <div class="gold-line"></div>
-
-<h3 style="color:#8b1726">
-Prasanth & Aruna
-</h3>
-
-<p class="subtitle">
-Your presence is our greatest gift.
-</p>
-
+<p class="subtitle">Your presence is our greatest gift.</p>
 </div>
-
-</section>
-
-<!-- FOOTER -->
-
-<footer>
-
+<div class="closing-details">
 <div class="ornament">❋ ❖ ❋</div>
-
-<h2>Prasanth & Aruna</h2>
-
-With love, happiness and blessings ❤️
-
-<p>
-12 February 2027<br>
-Kanyakumari, Tamil Nadu
-</p>
-
-<div class="ornament">❖ ✦ ❖</div>
-
-Thank you for being part of our celebration.
-
+<h2>Prasanth &amp; Aruna</h2>
+<p>With love, happiness and blessings ❤️</p>
+<p><strong>12 February 2027</strong><br>Kanyakumari, Tamil Nadu</p>
+<a class="invitation-url" href="https://prasanthpaat.github.io/Wedding-Invitation/">prasanthpaat.github.io/Wedding-Invitation</a>
+<p>Thank you for being part of our celebration.</p>
+<div class="share-controls" role="group" aria-label="Share wedding invitation">
+<button type="button" onclick="shareInvitation()">💌 Share Invitation</button>
+<button class="copy-btn" type="button" onclick="copyInvitationLink()">🔗 Copy Invitation Link</button>
+</div>
+</div>
+</div>
 </footer>
 
 <div id="share-status" role="status" aria-live="polite" hidden></div>
@@ -1285,7 +1300,7 @@ function openInvitation() {
 const intro = document.getElementById("intro");
 const main = document.getElementById("main");
 const openButton = intro.querySelector(".open-btn");
-const openingDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300;
+const openingDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 4000;
 
 if (intro.classList.contains("open")) return;
 
@@ -1436,8 +1451,8 @@ if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
 const layer = document.getElementById("flower-layer");
 const mobile = window.matchMedia("(max-width: 600px)").matches;
-const count = mobile ? 8 : 14;
-const flowers = ["✿", "❀", "✽", "❋"];
+const count = mobile ? 22 : 36;
+const flowers = ["✿", "❀", "✽", "❋", "🌸", "🌺"];
 const colors = ["#e8a1b5", "#fff8ed", "#e7c56e", "#d98282"];
 
 for (let index = 0; index < count; index += 1) {
