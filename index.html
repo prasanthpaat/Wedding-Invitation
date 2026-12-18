@@ -125,6 +125,11 @@ inset: 0;
 z-index: 2;
 }
 
+#intro.finished .door-scene {
+opacity: 0;
+transition: opacity .7s ease;
+}
+
 .door {
 position: absolute;
 top: 0;
@@ -239,6 +244,7 @@ animation: pulse 2s infinite;
 
 @media (prefers-reduced-motion: reduce) {
 .door,
+.door-scene,
 .door-backdrop,
 #intro,
 .intro-content,
@@ -496,10 +502,12 @@ margin: 24px auto 0;
 .temple-entry {
 margin: 0;
 padding: 16px;
+text-align: center;
 }
 
 .temple-entry h3 {
 margin: 8px 0 4px;
+text-align: center;
 }
 
 .temple-entry p {
@@ -802,57 +810,57 @@ min-height: 100vh;
 min-height: 100dvh;
 display: flex;
 flex-direction: column;
-justify-content: center;
+justify-content: space-evenly;
 }
 
 .event-section > h2 {
-font-size: 22px;
-margin: 0 0 4px;
+font-size: 26px;
+margin: 0;
 }
 
 .event-section > .subtitle {
-font-size: 14px;
-line-height: 1.35;
-margin: 0 0 10px;
+font-size: 17px;
+line-height: 1.5;
+margin: 0;
 }
 
 .event-card {
 width: 100%;
 margin: 0 auto;
-padding: 12px;
+padding: 18px 14px;
 }
 
 .event-art {
-width: 90px;
-height: 90px;
-margin: 0 auto 4px;
+width: 96px;
+height: 96px;
+margin: 0 auto 10px;
 }
 
 .event-card .event-title,
 .event-card h3:not(.event-title) {
-font-size: 18px;
-margin: 4px 0;
+font-size: 21px;
+margin: 10px 0 6px;
 }
 
 .event-card p {
-font-size: 14px;
-line-height: 1.35;
-margin: 5px 0;
+font-size: 17px;
+line-height: 1.5;
+margin: 9px 0;
 }
 
 .event-card .event-date {
-font-size: 16px;
+font-size: 19px;
 }
 
 .event-card .gold-line {
-width: 110px;
-margin: 6px auto;
+width: 140px;
+margin: 12px auto;
 }
 
 .event-card .map-btn {
 min-height: 44px;
-margin-top: 5px;
-padding: 10px 12px;
+margin-top: 9px;
+padding: 12px 16px;
 }
 
 .closing-page {
@@ -890,21 +898,21 @@ font-size: 13px;
 
 @media (max-width:600px) and (max-height:700px) {
 .event-section {
-padding-top: 14px;
-padding-bottom: 14px;
+padding-top: 12px;
+padding-bottom: 12px;
 }
 
 .event-art {
-width: 80px;
-height: 80px;
+width: 88px;
+height: 88px;
 }
 
 .event-card {
-padding: 9px;
+padding: 12px;
 }
 
 .event-card p {
-margin: 3px 0;
+margin: 5px 0;
 }
 }
 
@@ -1313,8 +1321,11 @@ main.setAttribute("aria-hidden", "false");
 window.scrollTo(0, 0);
 
 setTimeout(function() {
+intro.classList.add("finished");
+setTimeout(function() {
 document.body.appendChild(document.getElementById("flower-layer"));
 intro.style.display = "none";
+}, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 700);
 }, openingDuration);
 
 }
