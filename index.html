@@ -226,6 +226,8 @@ letter-spacing: 3px;
 }
 
 .open-btn {
+position: relative;
+overflow: hidden;
 background: linear-gradient(135deg, #ffe9a9, #bd8733);
 color: #64101d;
 border: 2px solid #fff0c1;
@@ -236,6 +238,13 @@ margin-top: 25px;
 cursor: pointer;
 box-shadow: 0 0 25px #e5b85b;
 animation: pulse 2s infinite;
+transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+
+.open-btn:active {
+transform: scale(.95);
+filter: brightness(1.12);
+box-shadow: 0 0 38px #ffe6a5;
 }
 
 @keyframes pulse {
@@ -492,14 +501,17 @@ display: none;
 }
 
 .temple-list {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+display: flex;
+justify-content: center;
 gap: 18px;
-max-width: 900px;
+width: 100%;
+max-width: 1040px;
 margin: 24px auto 0;
 }
 
 .temple-entry {
+width: min(100%, 980px);
+max-width: none;
 margin: 0;
 padding: 16px;
 text-align: center;
@@ -723,14 +735,6 @@ margin: 8px 0;
 color: var(--gold);
 }
 
-.invitation-url {
-display: inline-block;
-max-width: 100%;
-color: var(--light-gold);
-overflow-wrap: anywhere;
-font-size: 13px;
-}
-
 /* SHARE CONTROLS */
 
 .share-controls {
@@ -763,6 +767,29 @@ outline-offset: 3px;
 .share-controls .copy-btn {
 background: var(--dark-red);
 border: 1px solid var(--gold);
+}
+
+.audio-toggle {
+position: fixed;
+z-index: 10001;
+right: 18px;
+bottom: 18px;
+display: grid;
+place-items: center;
+width: 50px;
+height: 50px;
+border: 1px solid var(--gold);
+border-radius: 50%;
+background: var(--dark-red);
+color: #fff4df;
+box-shadow: 0 5px 18px #0004;
+font-size: 23px;
+cursor: pointer;
+}
+
+.audio-toggle:focus-visible {
+outline: 3px solid var(--light-gold);
+outline-offset: 3px;
 }
 
 #share-status {
@@ -894,6 +921,16 @@ min-height: 44px;
 padding: 10px 12px;
 font-size: 13px;
 }
+
+.audio-toggle {
+right: 12px;
+bottom: 12px;
+}
+
+#reception-celebration .event-card p {
+line-height: 1.6;
+margin: 7px 0;
+}
 }
 
 @media (max-width:600px) and (max-height:700px) {
@@ -960,6 +997,19 @@ Tap to open our special invitation
 
 </div>
 </div>
+
+<audio id="invitation-music" src="assets/invitation-music.mp3" preload="auto" loop></audio>
+<audio id="invitation-click" src="assets/invitation-click.mp3" preload="auto"></audio>
+<button
+id="audio-toggle"
+class="audio-toggle"
+type="button"
+aria-label="Mute invitation music"
+aria-pressed="true"
+title="Mute invitation music"
+onclick="toggleInvitationMusic()">
+🔊
+</button>
 
 <!-- =========================
 MAIN INVITATION
@@ -1280,9 +1330,7 @@ View Location
 <div class="ornament">❋ ❖ ❋</div>
 <h2>Prasanth &amp; Aruna</h2>
 <p>With love, happiness and blessings ❤️</p>
-<p><strong>12 February 2027</strong><br>Kanyakumari, Tamil Nadu</p>
-<a class="invitation-url" href="https://prasanthpaat.github.io/Wedding-Invitation/">prasanthpaat.github.io/Wedding-Invitation</a>
-<p>Thank you for being part of our celebration.</p>
+<p><strong>12 February 2027</strong></p>
 <div class="share-controls" role="group" aria-label="Share wedding invitation">
 <button type="button" onclick="shareInvitation()">💌 Share Invitation</button>
 <button class="copy-btn" type="button" onclick="copyInvitationLink()">🔗 Copy Invitation Link</button>
@@ -1301,6 +1349,48 @@ JAVASCRIPT
 
 <script>
 
+const invitationMusic = document.getElementById("invitation-music");
+const invitationClick = document.getElementById("invitation-click");
+const audioToggle = document.getElementById("audio-toggle");
+let invitationMusicEnabled = true;
+
+invitationMusic.volume = 0.35;
+
+function updateAudioToggle() {
+const isPlaying = invitationMusicEnabled && !invitationMusic.paused;
+audioToggle.textContent = isPlaying ? "🔊" : "🔇";
+audioToggle.setAttribute("aria-label", isPlaying ? "Mute invitation music" : "Play invitation music");
+audioToggle.setAttribute("title", isPlaying ? "Mute invitation music" : "Play invitation music");
+audioToggle.setAttribute("aria-pressed", String(isPlaying));
+}
+
+function startInvitationMusic() {
+invitationMusicEnabled = true;
+const playback = invitationMusic.play();
+if (playback && typeof playback.then === "function") {
+playback.then(updateAudioToggle).catch(function() {
+invitationMusicEnabled = false;
+updateAudioToggle();
+});
+}
+updateAudioToggle();
+}
+
+function toggleInvitationMusic() {
+if (invitationMusic.paused) {
+startInvitationMusic();
+return;
+}
+
+invitationMusicEnabled = false;
+invitationMusic.pause();
+updateAudioToggle();
+}
+
+invitationMusic.addEventListener("play", updateAudioToggle);
+invitationMusic.addEventListener("pause", updateAudioToggle);
+startInvitationMusic();
+
 /* OPEN TEMPLE DOORS */
 
 function openInvitation() {
@@ -1313,6 +1403,10 @@ const openingDuration = window.matchMedia("(prefers-reduced-motion: reduce)").ma
 if (intro.classList.contains("open")) return;
 
 openButton.disabled = true;
+
+invitationClick.currentTime = 0;
+invitationClick.play().catch(function() {});
+startInvitationMusic();
 
 intro.classList.add("open");
 intro.setAttribute("aria-hidden", "true");
