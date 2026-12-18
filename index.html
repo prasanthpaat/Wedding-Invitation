@@ -7,6 +7,11 @@
 <title>Prasanth ♥ Aruna | Wedding Invitation</title>
 
 <meta name="description" content="With the blessings of our families, Prasanth and Aruna invite you to celebrate their wedding on 12 February 2027 in Kanyakumari.">
+<link rel="canonical" href="https://prasanthpaat.github.io/Wedding-Invitation/">
+<link rel="icon" href="assets/devotional-om.svg" type="image/svg+xml">
+<link rel="preload" href="assets/wedding-backdrop.webp" as="image">
+<link rel="preload" href="assets/peacock-doors.webp" as="image">
+<link rel="preload" href="assets/devotional-om.svg" as="image" type="image/svg+xml">
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600&family=Cinzel+Decorative:wght@400;700&family=Marcellus&family=Noto+Serif+Tamil:wght@400;600&display=swap" rel="stylesheet">
 
@@ -30,6 +35,7 @@ scroll-behavior: smooth;
 
 body {
 margin: 0;
+overflow-x: hidden;
 background: var(--cream);
 color: #65472d;
 font-family: 'Marcellus', serif;
@@ -94,7 +100,7 @@ background: radial-gradient(ellipse at center, #fff8d9 0%, #ffd783b8 24%, #fff1c
 }
 
 #intro.open::after {
-animation: doorFlash .8s ease-out both;
+animation: doorFlash .3s ease-out both;
 }
 
 @keyframes doorFlash {
@@ -117,7 +123,7 @@ width: 50%;
 height: 100%;
 overflow: hidden;
 backface-visibility: hidden;
-transition: transform 2.4s cubic-bezier(.76,0,.24,1);
+transition: transform .3s cubic-bezier(.76,0,.24,1);
 will-change: transform;
 }
 
@@ -159,7 +165,7 @@ transform: translateX(104%) rotateY(72deg);
 
 .intro-content {
 position: relative;
-z-index: 3;
+z-index: 4;
 width: min(92%, 520px);
 padding: 14px 18px;
 color: var(--light-gold);
@@ -174,7 +180,7 @@ animation: introGlow 2s infinite alternate;
 #intro.open .intro-content {
 opacity: 0;
 pointer-events: none;
-transition: opacity .35s ease;
+transition: opacity .25s ease;
 }
 
 @keyframes introGlow {
@@ -216,12 +222,13 @@ animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
-50% { transform: scale(1.06); }
+50% { box-shadow: 0 0 34px #e5b85b; }
 }
 
 @media (prefers-reduced-motion: reduce) {
 .door,
 .intro-content,
+.open-btn,
 #intro::before,
 #intro::after {
 transition-duration: .01ms;
@@ -240,12 +247,56 @@ MAIN WEBSITE
 
 #main {
 display: none;
-animation: fadeIn 2s ease;
+animation: fadeIn .25s ease;
 }
 
 @keyframes fadeIn {
 from { opacity: 0; }
 to { opacity: 1; }
+}
+
+/* FALLING FLOWERS */
+
+#flower-layer {
+position: fixed;
+inset: 0;
+z-index: 1;
+overflow: hidden;
+pointer-events: none;
+}
+
+#intro #flower-layer {
+z-index: 3;
+}
+
+.petal {
+position: absolute;
+top: -8vh;
+left: var(--x);
+color: var(--petal-color);
+font-size: var(--size);
+opacity: 0;
+line-height: 1;
+will-change: transform, opacity;
+animation: fall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes fall {
+0% {
+transform: translate3d(0, -8vh, 0) rotate(0deg);
+opacity: 0;
+}
+10% { opacity: .62; }
+90% { opacity: .42; }
+100% {
+transform: translate3d(var(--drift), 110vh, 0) rotate(420deg);
+opacity: 0;
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+#flower-layer { display: none; }
 }
 
 /* =========================
@@ -291,8 +342,16 @@ backdrop-filter: blur(2px);
 .mantra {
 font-family: 'Noto Serif Tamil', serif;
 color: #ffe4a1;
-font-size: 20px;
-margin-bottom: 20px;
+font-size: 19px;
+margin-bottom: 10px;
+}
+
+.devotional-image {
+display: block;
+width: 96px;
+height: auto;
+max-width: 100%;
+margin: 0 auto 6px;
 }
 
 .hero h2 {
@@ -342,6 +401,11 @@ SECTIONS
 
 .section {
 padding: 65px 18px;
+}
+
+.section > * {
+position: relative;
+z-index: 2;
 }
 
 .section h2 {
@@ -406,12 +470,33 @@ backdrop-filter: blur(3px);
 display: none;
 }
 
+.temple-list {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+gap: 18px;
+max-width: 900px;
+margin: 24px auto 0;
+}
+
+.temple-entry {
+margin: 0;
+padding: 16px;
+}
+
+.temple-entry h3 {
+margin: 8px 0 4px;
+}
+
+.temple-entry p {
+margin: 4px 0;
+}
+
 .event-art {
 display: block;
-width: min(230px, 62vw);
-height: min(230px, 62vw);
+width: min(180px, 55vw);
+height: 160px;
 object-fit: contain;
-margin: 0 auto 15px;
+margin: 0 auto 8px;
 }
 
 .event-title {
@@ -490,11 +575,13 @@ TEMPLE PHOTO
 .temple-photo {
 display: block;
 width: 100%;
-max-width: 750px;
-height: 390px;
-object-fit: cover;
-margin: 25px auto;
-border: 6px double var(--gold);
+height: auto;
+aspect-ratio: 9 / 7;
+max-height: 250px;
+object-fit: contain;
+object-position: center;
+margin: 0 auto;
+border: 4px double var(--gold);
 border-radius: 15px;
 background: #ead9b4;
 }
@@ -528,11 +615,17 @@ box-shadow: 0 10px 25px #8c64252c;
 display: block;
 width: 116px;
 height: 116px;
-object-fit: cover;
+object-fit: contain;
+object-position: center;
 margin: 0 auto 15px;
 border: 3px solid var(--gold);
 border-radius: 50%;
+background: #ead9b4;
 box-shadow: 0 5px 16px #8c642533;
+}
+
+.place-icon.statue-icon {
+border-radius: 12px;
 }
 
 .place h3 {
@@ -574,6 +667,11 @@ padding: 45px 15px;
 line-height: 2;
 }
 
+footer > * {
+position: relative;
+z-index: 2;
+}
+
 footer h2 {
 font-family: 'Great Vibes', cursive;
 font-size: 48px;
@@ -583,38 +681,164 @@ footer .ornament {
 color: var(--gold);
 }
 
-/* WHATSAPP BUTTON */
+/* SHARE CONTROLS */
 
-.floating {
-position: fixed;
-z-index: 200;
-right: 17px;
-bottom: 18px;
+.share-controls {
+position: relative;
+z-index: 3;
+display: flex;
+justify-content: center;
+gap: 8px;
+margin: 14px auto 0;
+}
+
+.share-controls button {
+min-height: 48px;
 background: #168b49;
 color: white;
-text-decoration: none;
-padding: 14px 20px;
+border: 0;
+padding: 12px 16px;
 border-radius: 40px;
 box-shadow: 0 5px 18px #0004;
 font-size: 14px;
+font-family: inherit;
+cursor: pointer;
+}
+
+.share-controls button:focus-visible {
+outline: 3px solid var(--light-gold);
+outline-offset: 3px;
+}
+
+.share-controls .copy-btn {
+background: var(--dark-red);
+border: 1px solid var(--gold);
+}
+
+#share-status {
+position: fixed;
+z-index: 201;
+left: 50%;
+bottom: 78px;
+width: max-content;
+max-width: calc(100vw - 32px);
+padding: 10px 16px;
+transform: translateX(-50%);
+border-radius: 8px;
+background: #2f251c;
+color: white;
+font-size: 14px;
+box-shadow: 0 4px 16px #0003;
+}
+
+#share-status[hidden] {
+display: none;
 }
 
 @media(max-width:600px) {
 .hero {
-min-height: 650px;
-padding: 55px 15px;
+min-height: 620px;
+padding: 42px 12px;
 }
 
 .hero-content {
-padding: 15px;
+padding: 14px 12px;
+}
+
+.devotional-image {
+width: 70px;
+margin-bottom: 4px;
+}
+
+.mantra {
+font-size: 15px;
+margin-bottom: 7px;
 }
 
 .section {
-padding: 45px 14px;
+padding: 40px 12px;
+}
+
+.event-section {
+padding: 22px 10px 24px;
+}
+
+.event-section > h2 {
+font-size: 22px;
+margin: 0 0 4px;
+}
+
+.event-section > .subtitle {
+font-size: 14px;
+line-height: 1.35;
+margin: 0 0 8px;
+}
+
+.event-card {
+margin: 0 auto;
+padding: 12px;
+}
+
+.event-art {
+width: min(145px, 42vw);
+height: 105px;
+margin: 0 auto 4px;
+}
+
+.event-card .event-title,
+.event-card h3:not(.event-title) {
+font-size: 18px;
+margin: 4px 0;
+}
+
+.event-card p {
+font-size: 14px;
+line-height: 1.35;
+margin: 5px 0;
+}
+
+.event-card .event-date {
+font-size: 16px;
+}
+
+.event-card .gold-line {
+width: 110px;
+margin: 6px auto;
+}
+
+.event-card .map-btn {
+min-height: 44px;
+margin-top: 5px;
+padding: 10px 12px;
+}
+
+.temple-list {
+gap: 12px;
+margin-top: 16px;
+}
+
+.temple-entry {
+padding: 12px;
 }
 
 .temple-photo {
-height: 260px;
+max-height: 190px;
+}
+
+.share-controls button {
+min-height: 44px;
+padding: 10px 12px;
+font-size: 13px;
+}
+}
+
+@media (min-width:601px) and (max-width:900px) {
+.devotional-image {
+width: 84px;
+}
+
+.mantra {
+font-size: 17px;
 }
 }
 </style>
@@ -627,6 +851,8 @@ TEMPLE DOOR OPENING
 ========================= -->
 
 <div id="intro" role="dialog" aria-modal="true" aria-label="Open wedding invitation">
+
+<div id="flower-layer" aria-hidden="true"></div>
 
 <img class="door-backdrop" src="assets/wedding-backdrop.webp" alt="" aria-hidden="true">
 <div class="door-scene" aria-hidden="true">
@@ -667,6 +893,8 @@ MAIN INVITATION
 
 <div class="hero-content">
 
+<img class="devotional-image" src="assets/devotional-om.svg" alt="Om symbol" width="120" height="120">
+
 <div class="mantra">
 ॥ ஸ்ரீ விநாயகாய நம ॥
 </div>
@@ -696,6 +924,11 @@ KANYAKUMARI · TAMIL NADU
 </p>
 
 <div class="ornament">❖ ❋ ❖</div>
+
+<div class="share-controls" role="group" aria-label="Share wedding invitation">
+<button type="button" onclick="shareInvitation()">💌 Share Invitation</button>
+<button class="copy-btn" type="button" onclick="copyInvitationLink()" aria-label="Copy invitation link">🔗 Copy Link</button>
+</div>
 
 </div>
 
@@ -741,7 +974,7 @@ Counting down to our special day!
 
 <!-- MARRIAGE CEREMONY -->
 
-<section class="section event-section">
+<section class="section event-section" id="wedding-ceremony">
 
 <h2>Wedding Ceremony</h2>
 
@@ -751,7 +984,7 @@ Join us for our sacred union
 
 <div class="card event-card">
 
-<img class="event-art" src="assets/wedding-ceremony-art.webp" alt="Traditional wedding fire ceremony" loading="lazy">
+<img class="event-art" src="assets/wedding-ceremony-art.webp" alt="Traditional wedding fire ceremony" loading="lazy" decoding="async">
 
 <h3 class="event-title">திருமண விழா</h3>
 
@@ -786,7 +1019,7 @@ target="_blank">
 
 <!-- RECEPTION -->
 
-<section class="section event-section">
+<section class="section event-section" id="reception-celebration">
 
 <h2>Reception Celebration</h2>
 
@@ -796,7 +1029,7 @@ Celebrate our beautiful beginning with us
 
 <div class="card event-card">
 
-<img class="event-art" src="assets/reception-ceremony-art.webp" alt="Golden wedding rings among flowers" loading="lazy">
+<img class="event-art" src="assets/reception-ceremony-art.webp" alt="Golden wedding rings among flowers" loading="lazy" decoding="async">
 
 <h3 class="event-title">வரவேற்பு விழா</h3>
 
@@ -840,19 +1073,42 @@ target="_blank">
 May the Almighty bless our new journey
 </p>
 
+<div class="temple-list">
+
+<article class="card temple-entry">
 <img
 class="temple-photo"
 src="https://deecottage.in/public/media/02032025092637-900x700-Bhagavathy%20Amman%20Temple.jpg"
 alt="Mahishasura Mardhini Bhagavathy Amman Temple, Valvachagostam, Kanyakumari"
+width="900"
+height="700"
 loading="lazy"
-onerror="this.style.display='none'"
+decoding="async"
+onerror="this.onerror=null;this.src='assets/temple-placeholder.svg'"
 >
-
 <h3 style="color:#8b1726">
 Arulmigu Bhagavathy Amman Temple
 </h3>
-
 <p>Kanyakumari, Tamil Nadu</p>
+</article>
+
+<article class="card temple-entry">
+<img
+class="temple-photo"
+src="assets/temple-placeholder.svg"
+alt="Decorative placeholder illustration for Arulmigu Bhagavathi Temple, Valvachagoshtam"
+width="900"
+height="700"
+loading="lazy"
+decoding="async"
+>
+<h3 style="color:#8b1726">
+Arulmigu Bhagavathi Temple, Valvachagoshtam
+</h3>
+<p>Valvachagoshtam, Kanyakumari, Tamil Nadu</p>
+</article>
+
+</div>
 
 </section>
 
@@ -887,7 +1143,7 @@ View Location
 </div>
 
 <div class="place">
-<img class="place-icon" src="assets/thiruvalluvar-statue.webp" alt="Thiruvalluvar Statue" loading="lazy">
+<img class="place-icon statue-icon" src="assets/thiruvalluvar-statue.webp" alt="Thiruvalluvar Statue" loading="lazy">
 <h3>Thiruvalluvar Statue</h3>
 <p>Discover the famous statue of the Tamil poet.</p>
 <a href="https://www.google.com/maps/search/?api=1&query=Thiruvalluvar+Statue+Kanyakumari" target="_blank" rel="noopener noreferrer">
@@ -1012,13 +1268,7 @@ Thank you for being part of our celebration.
 
 </footer>
 
-<!-- WHATSAPP SHARE -->
-
-<a class="floating"
-href="https://wa.me/?text=With%20the%20blessings%20of%20our%20families%2C%20we%20warmly%20invite%20you%20to%20the%20wedding%20of%20Prasanth%20%26%20Aruna%20on%2012%20February%202027.%20Please%20join%20us%20and%20bless%20our%20new%20beginning."
-target="_blank">
-💬 Share Invitation
-</a>
+<div id="share-status" role="status" aria-live="polite" hidden></div>
 
 </div>
 
@@ -1035,7 +1285,7 @@ function openInvitation() {
 const intro = document.getElementById("intro");
 const main = document.getElementById("main");
 const openButton = intro.querySelector(".open-btn");
-const openingDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 2400;
+const openingDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300;
 
 if (intro.classList.contains("open")) return;
 
@@ -1043,16 +1293,13 @@ openButton.disabled = true;
 
 intro.classList.add("open");
 intro.setAttribute("aria-hidden", "true");
-
-setTimeout(function() {
-
-intro.style.display = "none";
-
 main.style.display = "block";
 main.setAttribute("aria-hidden", "false");
+window.scrollTo(0, 0);
 
-window.scrollTo(0,0);
-
+setTimeout(function() {
+document.body.appendChild(document.getElementById("flower-layer"));
+intro.style.display = "none";
 }, openingDuration);
 
 }
@@ -1104,6 +1351,111 @@ document.getElementById("seconds").innerText = seconds;
 updateCountdown();
 
 setInterval(updateCountdown,1000);
+
+/* SHARE INVITATION */
+
+function getInvitationUrl() {
+const canonical = document.querySelector('link[rel="canonical"]');
+const invitationUrl = new URL(canonical ? canonical.href : window.location.href);
+invitationUrl.search = "";
+invitationUrl.hash = "";
+return invitationUrl.href;
+}
+
+let shareStatusTimer;
+
+function showShareStatus(message) {
+const status = document.getElementById("share-status");
+status.textContent = message;
+status.hidden = false;
+clearTimeout(shareStatusTimer);
+shareStatusTimer = setTimeout(function() {
+status.hidden = true;
+}, 3000);
+}
+
+async function copyInvitationLink() {
+const invitationUrl = getInvitationUrl();
+try {
+if (navigator.clipboard && window.isSecureContext) {
+try {
+await navigator.clipboard.writeText(invitationUrl);
+showShareStatus("Invitation link copied.");
+return;
+} catch (error) {
+copyWithSelection(invitationUrl);
+}
+} else {
+copyWithSelection(invitationUrl);
+}
+showShareStatus("Invitation link copied.");
+} catch (error) {
+showShareStatus("Unable to copy the link. Please copy it from the address bar.");
+}
+}
+
+function copyWithSelection(text) {
+const input = document.createElement("textarea");
+input.value = text;
+input.setAttribute("readonly", "");
+input.style.position = "fixed";
+input.style.opacity = "0";
+document.body.appendChild(input);
+input.select();
+const copied = document.execCommand("copy");
+input.remove();
+if (!copied) throw new Error("Clipboard copy was not available.");
+}
+
+async function shareInvitation() {
+const invitationUrl = getInvitationUrl();
+const shareData = {
+title: "Prasanth & Aruna | Wedding Invitation",
+text: "💐 You're Invited! 💐\n\nWith divine blessings and the love of our families, we warmly invite you to celebrate our wedding.\n\nPlease open our wedding invitation for ceremony and reception details.\n\nYour presence and blessings will make our celebration more special. 🙏",
+url: invitationUrl
+};
+
+if (!navigator.share) {
+await copyInvitationLink();
+return;
+}
+
+try {
+await navigator.share(shareData);
+} catch (error) {
+if (error.name !== "AbortError") {
+showShareStatus("Sharing is unavailable. You can copy the invitation link instead.");
+}
+}
+}
+
+/* LIGHTWEIGHT FLOWERS */
+
+function startFlowers() {
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+const layer = document.getElementById("flower-layer");
+const mobile = window.matchMedia("(max-width: 600px)").matches;
+const count = mobile ? 8 : 14;
+const flowers = ["✿", "❀", "✽", "❋"];
+const colors = ["#e8a1b5", "#fff8ed", "#e7c56e", "#d98282"];
+
+for (let index = 0; index < count; index += 1) {
+const petal = document.createElement("span");
+const duration = 14 + Math.random() * 12;
+petal.className = "petal";
+petal.textContent = flowers[index % flowers.length];
+petal.style.setProperty("--x", Math.random() * 100 + "vw");
+petal.style.setProperty("--drift", (Math.random() * 100 - 50) + "px");
+petal.style.setProperty("--duration", duration + "s");
+petal.style.setProperty("--delay", (-Math.random() * duration) + "s");
+petal.style.setProperty("--size", (10 + Math.random() * 7) + "px");
+petal.style.setProperty("--petal-color", colors[index % colors.length]);
+layer.appendChild(petal);
+}
+}
+
+startFlowers();
 
 </script>
 
