@@ -327,7 +327,7 @@ opacity: 0;
 @media (prefers-reduced-motion: reduce) {
 html { scroll-behavior: auto; }
 #flower-layer { display: none; }
-.scroll-cue { animation: none; }
+.scroll-cue span { animation: none; }
 }
 
 /* =========================
@@ -375,17 +375,17 @@ font-size: 11px;
 letter-spacing: 2px;
 text-decoration: none;
 text-shadow: 0 2px 8px #280708;
-animation: scrollCue 1.8s ease-in-out infinite;
 }
 
 .scroll-cue span {
 font-size: 24px;
 line-height: 1;
+animation: scrollArrow 1.2s ease-in-out infinite;
 }
 
-@keyframes scrollCue {
-0%, 100% { transform: translate(-50%, 0); opacity: .72; }
-50% { transform: translate(-50%, 7px); opacity: 1; }
+@keyframes scrollArrow {
+0%, 100% { transform: translateY(0); opacity: .72; }
+50% { transform: translateY(5px); opacity: 1; }
 }
 
 .hero-content {
@@ -854,6 +854,20 @@ display: none;
 .hero {
 min-height: 620px;
 padding: 42px 12px;
+}
+
+.scroll-cue {
+position: fixed;
+bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+padding: 7px 14px;
+border: 1px solid #ffe1a0;
+border-radius: 999px;
+background: #531515f2;
+box-shadow: 0 3px 14px #0006;
+}
+
+.scroll-cue[hidden] {
+display: none;
 }
 
 .hero-content {
@@ -1398,6 +1412,15 @@ const invitationMusic = document.getElementById("invitation-music");
 const invitationClick = document.getElementById("invitation-click");
 const audioToggle = document.getElementById("audio-toggle");
 let invitationMusicEnabled = true;
+
+const scrollCue = document.querySelector(".scroll-cue");
+const hero = document.querySelector(".hero");
+if ("IntersectionObserver" in window) {
+const scrollCueObserver = new IntersectionObserver(function(entries) {
+scrollCue.hidden = !entries[0].isIntersecting;
+}, { threshold: 0.05 });
+scrollCueObserver.observe(hero);
+}
 
 invitationMusic.volume = 0.35;
 
