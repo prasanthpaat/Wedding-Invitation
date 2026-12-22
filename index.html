@@ -327,6 +327,7 @@ opacity: 0;
 @media (prefers-reduced-motion: reduce) {
 html { scroll-behavior: auto; }
 #flower-layer { display: none; }
+.scroll-cue { animation: none; }
 }
 
 /* =========================
@@ -356,6 +357,35 @@ position: absolute;
 inset: 14px;
 border: 3px double var(--gold);
 pointer-events: none;
+}
+
+.scroll-cue {
+position: absolute;
+z-index: 3;
+bottom: 18px;
+left: 50%;
+transform: translateX(-50%);
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 2px;
+color: #ffe1a0;
+font-family: 'Cinzel', serif;
+font-size: 11px;
+letter-spacing: 2px;
+text-decoration: none;
+text-shadow: 0 2px 8px #280708;
+animation: scrollCue 1.8s ease-in-out infinite;
+}
+
+.scroll-cue span {
+font-size: 24px;
+line-height: 1;
+}
+
+@keyframes scrollCue {
+0%, 100% { transform: translate(-50%, 0); opacity: .72; }
+50% { transform: translate(-50%, 7px); opacity: 1; }
 }
 
 .hero-content {
@@ -1065,11 +1095,16 @@ KANYAKUMARI · TAMIL NADU
 
 </div>
 
+<a class="scroll-cue" href="#countdown" aria-label="Scroll down">
+SCROLL DOWN
+<span aria-hidden="true">↓</span>
+</a>
+
 </header>
 
 <!-- COUNTDOWN -->
 
-<section class="section">
+<section class="section" id="countdown">
 
 <h2>Our Wedding Countdown</h2>
 
@@ -1210,7 +1245,7 @@ May the Almighty bless our new journey
 
 <article class="card temple-entry">
 <h3 style="color:#8b1726">
-Arulmigu Bhagavathi Temple, Valvachagoshtam
+Arulmigu Mahishasura Mardhini Bhagavathi Temple
 </h3>
 <p>Valvachagoshtam, Kanyakumari, Tamil Nadu</p>
 </article>
