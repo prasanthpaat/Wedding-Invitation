@@ -400,6 +400,43 @@ color: var(--gold);
 font-style: italic;
 }
 
+.family-details {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 12px;
+max-width: 560px;
+margin: 18px auto 0;
+}
+
+.family-details__side {
+padding: 12px 10px;
+border-top: 1px solid #ffe1a080;
+border-bottom: 1px solid #ffe1a080;
+line-height: 1.55;
+}
+
+.family-details__side h3 {
+margin: 0 0 4px;
+color: #ffe1a0;
+font-family: 'Cinzel', serif;
+font-size: 16px;
+letter-spacing: 2px;
+text-transform: uppercase;
+}
+
+.family-details__side p {
+margin: 0;
+font-size: clamp(14px, 3.5vw, 16px);
+line-height: 1.55;
+}
+
+.family-details__role {
+display: block;
+color: #ffe0a0;
+font-size: 12px;
+letter-spacing: 1px;
+}
+
 .hero p {
 line-height: 2;
 }
@@ -1038,6 +1075,19 @@ MAIN INVITATION
 <div class="amp">&</div>
 
 <h1>Aruna</h1>
+
+<div class="family-details" aria-label="Groom and bride family names">
+<div class="family-details__side">
+<h3>Groom</h3>
+<p><span class="family-details__role">Father</span>R. Manoharan</p>
+<p><span class="family-details__role">Mother</span>S. Sasikala</p>
+</div>
+<div class="family-details__side">
+<h3>Bride</h3>
+<p><span class="family-details__role">Father</span>A. Arul Kumar</p>
+<p><span class="family-details__role">Mother</span>L. Saraswathi</p>
+</div>
+</div>
 
 <div class="gold-line"></div>
 
